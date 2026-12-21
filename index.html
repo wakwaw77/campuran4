@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Player</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.player {
+    max-width: 700px;
+    margin: 30px auto;
+    background: #222;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+video {
+    width: 100%;
+    display: block;
+    background: #000;
+    border-radius: 8px;
+}
+
+.play-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.play-btn:hover {
+    background: #b80710;
+}
+
+.notice {
+    color: #bbb;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+
+    <video id="myVideo"
+        controls
+        playsinline
+        preload="metadata"
+        poster="">
+        <source
+            src="https://i.imgur.com/Ag3kte7.mp4"
+            type="video/mp4">
+        Browser tidak mendukung video.
+    </video>
+
+    <button class="play-btn" id="playButton">
+        ▶ PLAY VIDEO
+    </button>
+
+    <div class="notice">
+        Video akan diputar dan tautan sponsor
+        dibuka di tab baru.
+    </div>
+
+</div>
+
+<script>
+
+// LINK DIRECTLINK IKLAN
+const directLink = "https://id.pinterest.com/";
+
+// LINK VIDEO IMGUR
+const video = document.getElementById("myVideo");
+
+document.getElementById("playButton")
+.addEventListener("click", function() {
+
+    // Buka DirectLink melalui klik pengguna
+    if (directLink.startsWith("https://") ||
+        directLink.startsWith("http://")) {
+        window.open(
+            directLink,
+            "_blank",
+            "noopener,noreferrer"
+        );
+    }
+
+    // Putar video
+    video.play().catch(function(error) {
+        console.log("Video gagal diputar:", error);
+    });
+
+});
+
+</script>
+
+</body>
+</html>
