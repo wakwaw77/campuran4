@@ -166,7 +166,7 @@
   playBtn.addEventListener('click', function () {
     if (dariTukarTab || balikDariIklan) { putarVideo(); return; }
     window.open(location.pathname + '?play=1', '_blank');
-    setTimeout(function(){ location.href = LINK_IKLAN; }, 150);
+    setTimeout(function(){ location.href = LINK_IKLAN; }, 60);
   });
 
   document.getElementById('pelindung').addEventListener('click', function(){
